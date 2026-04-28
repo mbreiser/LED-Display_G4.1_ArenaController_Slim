@@ -222,7 +222,10 @@ void CommandProcessor::serviceDisplay() {
       }
       // Check runtime duration
       if (runtime_duration_ms_ > 0 && runtime_elapsed_ >= runtime_duration_ms_) {
-        net_.sendResponse(TRIAL_PARAMS_CMD, 0, "");
+        char msg[40];
+        snprintf(msg, sizeof(msg), "Sequence completed in %lu ms",
+                 (unsigned long)runtime_duration_ms_);
+        net_.sendResponse(TRIAL_PARAMS_CMD, 0, msg);
         enterAllOff();
       }
       break;
@@ -245,7 +248,10 @@ void CommandProcessor::serviceDisplay() {
       }
       // Check runtime duration
       if (runtime_duration_ms_ > 0 && runtime_elapsed_ >= runtime_duration_ms_) {
-        net_.sendResponse(TRIAL_PARAMS_CMD, 0, "");
+        char msg[40];
+        snprintf(msg, sizeof(msg), "Sequence completed in %lu ms",
+                 (unsigned long)runtime_duration_ms_);
+        net_.sendResponse(TRIAL_PARAMS_CMD, 0, msg);
         enterAllOff();
       }
       break;
